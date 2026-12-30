@@ -1,0 +1,50 @@
+{
+  "name": "dsh-cot-zh",
+  "version": "1.3.0",
+  "description": "思考链中文实时翻译：在 Web 界面把展开的思考链（reasoning）边生成边翻译成简体中文，并可一键显示原文。| Live Simplified-Chinese translation of expanded reasoning in the Web GUI, with a one-click original view.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gxw20080404/dsh-cot-zh.git"
+  },
+  "homepage": "https://github.com/gxw20080404/dsh-cot-zh#readme",
+  "bugs": {
+    "url": "https://github.com/gxw20080404/dsh-cot-zh/issues"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "reasoning",
+    "translation",
+    "zh-cn"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

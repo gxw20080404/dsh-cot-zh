@@ -1,0 +1,20 @@
+# 思考链中文实时翻译（dsh-cot-zh）
+# 复用 DSH 自带的两块能力：
+#   - dsh-experimental-translator：翻译服务（这里选免费的 Bing 匿名接口）
+#   - dsh-experimental-client-ui-cot-translation：宿主侧翻译 Remote（云端缓存、会话绑定）
+# 行 id 保持为 translator / cot-translation，翻译 UI 的配置表单按这个 id 绑定。
+# 最后一行挂上本插件自己的浏览器端界面：它抢占 conversation.chat.reasoning.body，
+# 同时翻译已完成段落和仍在流式生成的尾段。
+- insert:
+    - id: translator
+      name: '@deepseek-ai/dsh-experimental-translator'
+      config:
+        provider: bing
+        timeoutMs: 15000
+    - id: cot-translation
+      name: '@deepseek-ai/dsh-experimental-client-ui-cot-translation'
+      config:
+        provider: bing
+        targetLanguage: zh
+    - id: cot-live-zh
+      name: dsh-cot-zh
